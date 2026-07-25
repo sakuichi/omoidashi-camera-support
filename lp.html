@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思い出しカメラ — 中断した作業を、写真で</title>
+<meta name="description" content="「思い出しカメラ」は、作業を中断する瞬間に1枚撮っておくアプリ。設定した時間が来たら、その写真とともに通知でお知らせ。「あれ、何してたんだっけ」を1枚の写真で解決します。無料・登録不要・データは端末内のみ。">
+<link rel="canonical" href="https://sakuichi.github.io/omoidashi-camera-support/lp.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakuichi.github.io/omoidashi-camera-support/lp.html">
+<meta property="og:title" content="思い出しカメラ — 中断した作業を、写真で">
+<meta property="og:description" content="「あれ、何してたんだっけ」を、1枚の写真で。中断する瞬間に撮っておけば、時間が来たとき通知の写真で思い出せます。">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="思い出しカメラ — 中断した作業を、写真で">
+<meta name="twitter:description" content="中断する瞬間に1枚。時間が来たら、その写真で思い出せます。">
+<style>
+  :root {
+    --paper: #F2F5F9;
+    --card: #FFFFFF;
+    --ink: #2A3540;
+    --soft: #7C8896;
+    --line: #E1E7EE;
+    --accent: #4A6FA5;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E7EDF6;
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1B222B;
+      --card: #232B35;
+      --ink: #E7ECF2;
+      --soft: #8B96A3;
+      --line: #333E4A;
+      --accent: #7FA0D6;
+      --accent-ink: #16202B;
+      --accent-soft: #2B3542;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #1B222B; --card: #232B35; --ink: #E7ECF2; --soft: #8B96A3;
+    --line: #333E4A; --accent: #7FA0D6; --accent-ink: #16202B; --accent-soft: #2B3542;
+  }
+  :root[data-theme="light"] {
+    --paper: #F2F5F9; --card: #FFFFFF; --ink: #2A3540; --soft: #7C8896;
+    --line: #E1E7EE; --accent: #4A6FA5; --accent-ink: #FFFFFF; --accent-soft: #E7EDF6;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 100px; }
+  section { margin: 0 0 88px; }
+  section:last-of-type { margin-bottom: 0; }
+
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: .32em; color: var(--soft); margin: 0 0 28px; }
+
+  .hero h1 {
+    font-size: clamp(26px, 5.6vw, 36px);
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: .02em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .sub { font-size: 16px; color: var(--soft); margin: 0 0 40px; }
+
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    border-radius: var(--radius);
+    padding: 16px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+  .cta.disabled { background: var(--accent-soft); color: var(--soft); pointer-events: none; }
+  .cta-note { display: block; margin-top: 14px; font-size: 12px; color: var(--soft); }
+
+  h2.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--soft); margin: 0 0 18px; }
+  .lead { font-size: 20px; font-weight: 700; line-height: 1.9; margin: 0 0 12px; text-wrap: balance; }
+  .body-text { font-size: 16px; color: var(--ink); margin: 0; }
+
+  .steps { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  .steps li { display: flex; gap: 18px; align-items: flex-start; }
+  .step-num {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+  }
+  .step-body .step-title { font-weight: 700; font-size: 16px; margin: 0 0 4px; }
+  .step-body .step-desc { font-size: 15px; color: var(--soft); margin: 0; }
+
+  .moment-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    margin-top: 28px;
+  }
+  .moment-card .moment-label { font-size: 11px; color: var(--soft); letter-spacing: .1em; margin: 0 0 14px; }
+  .moment-card .moment-text { font-size: 18px; font-weight: 700; line-height: 1.85; margin: 0; }
+  .moment-card .moment-text em { font-style: normal; color: var(--accent); }
+  .moment-card .moment-caption { font-size: 13px; color: var(--soft); margin: 14px 0 0; }
+
+  .trust-list { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .trust-list li { font-size: 15px; padding-left: 22px; position: relative; color: var(--ink); }
+  .trust-list li::before {
+    content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--accent);
+  }
+
+  .foot { border-top: 1px solid var(--line); padding-top: 40px; text-align: center; }
+  .foot-links { margin-top: 28px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .foot-links a { color: var(--soft); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+  .disclosure { font-size: 12px; color: var(--soft); line-height: 1.8; max-width: 480px; margin: 40px auto 0; }
+
+  @media (prefers-reduced-motion: no-preference) { .fade-in { animation: fadeIn .8s ease-out both; } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<main>
+
+  <section class="hero fade-in">
+    <p class="brand">思い出しカメラ</p>
+    <h1>「あれ、何してたんだっけ」を、<br /><em>1枚の写真</em>で。</h1>
+    <p class="sub">中断する瞬間に、1枚だけ撮っておくアプリ。</p>
+    <a class="cta disabled" href="#">近日公開</a>
+    <span class="cta-note">App Store・無料</span>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">こんな経験、ありませんか</h2>
+    <p class="lead">何かに呼ばれて作業を中断した。戻ってきたら、何をしていたか思い出せない——</p>
+    <p class="body-text">「思い出しカメラ」は、中断するその瞬間に1枚だけ撮っておくアプリです。文章を書く必要はありません。撮るだけで、後の自分を助けられます。</p>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">使い方は3ステップ</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-num">01</span>
+        <div class="step-body">
+          <p class="step-title">中断する瞬間に、1枚撮る</p>
+          <p class="step-desc">手元の画面や資料を、そのまま1タップで撮影。整理も分類もしなくて大丈夫です。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">02</span>
+        <div class="step-body">
+          <p class="step-title">どれくらいで戻るか、時間をセット</p>
+          <p class="step-desc">15分後・1時間後など。それまではアプリを開かなくても、忘れていて大丈夫です。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">03</span>
+        <div class="step-body">
+          <p class="step-title">時間になったら、通知の写真で思い出す</p>
+          <p class="step-desc">通知を開くとその写真が大きく表示されます。見た瞬間に、写真は自動で消えます。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">見た瞬間に、消えます</h2>
+    <p class="body-text">写真は溜まりません。役目を終えたら、その場で静かに消える設計です。</p>
+    <div class="moment-card">
+      <p class="moment-label">たとえば、こんな瞬間に</p>
+      <p class="moment-text">通知を開いたら、さっきの資料。<br /><em>「あ、そうだ、この続きだ」</em></p>
+      <p class="moment-caption">思い出した瞬間、写真は消えます。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">安心して使えます</h2>
+    <ul class="trust-list">
+      <li>アカウント登録なし。データはすべて端末の中だけに残ります。</li>
+      <li>無料です。アプリ内課金も、広告表示もありません。</li>
+      <li>写真は見た瞬間に自動で削除され、外部に送信されることもありません。</li>
+    </ul>
+  </section>
+
+  <section class="foot">
+    <a class="cta disabled" href="#">App Storeで見る(近日公開)</a>
+    <p class="disclosure">
+      通知音の一部は Notification Sounds（notificationsounds.com）の音源を、CC BYライセンスに基づき使用しています。
+    </p>
+    <div class="foot-links">
+      <a href="https://sakuichi.github.io/omoidashi-camera-support/privacy.html">プライバシーポリシー</a>
+      <a href="https://sakuichi.github.io/omoidashi-camera-support/">サポート・お問い合わせ</a>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
